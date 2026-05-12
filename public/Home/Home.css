@@ -1,0 +1,628 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--main-bg);
+}
+
+.nav-user-zone i, .social-icons i {
+    font-size: 1.5rem;
+    color: #fff;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.account-box i {
+    color: #ff8442;
+}
+
+.social-link:hover i {
+    color: #ff8442;
+    transform: scale(1.1);
+}
+
+:root {
+  --main-bg: #0a0a0a; /* השחור המושלם שמתאים לקצוות של ה-Hero שלך */
+}
+
+.features-section, 
+#productSection, 
+.about-section, 
+.section4 {
+  background-color: var(--main-bg) !important;
+  background-image: none !important; /* מבטל שאריות של גרדיאנטים */
+  border: none;
+  margin: 0;
+  padding: 100px 0; /* נותן מרווח שווה ואסתטי בין הנושאים */
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  display: flex;
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  transition: background-color 0.8s ease-in-out;
+} 
+
+.navMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5%;
+  background: #0a0a0a;
+  backdrop-filter: blur(15px); 
+  z-index: 10000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-links, .nav-user-zone {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex: 1;
+justify-content: flex-end;}
+
+.nav-user-zone{
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex: 1;
+  justify-content: flex-start;
+}
+.navMenu a {
+  color: #f6f4e6;
+  text-decoration: none;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+  text-transform: uppercase;
+}
+.navMenu a:hover {
+  color: #ff8442;
+  transition: color 0.3s;
+}
+
+.navMenu img{
+  width: 140px;
+  height: auto;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  margin: 0 60px;
+}
+
+.navMenu img:hover {
+  filter: drop-shadow(0 0 8px rgba(255, 132, 66, 0.5));
+  transition: filter 0.3s ease;
+}
+
+.account-box{
+  position: relative;
+  display: flex;
+  align-items:center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.account-box i, .nav-user-zone i {
+  font-size: 1.6rem;
+  color: #fff;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.account-box i:hover, .nav-user-zone i:hover {
+  color: #ff8442;
+  transform: scale(1.1);
+}
+
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 5px 5px 5px 15px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-auth {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.85rem !important;
+  padding: 6px 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+.sign-in {
+  color: rgba(255, 255, 255, 0.8) !important;
+  margin-right: 10px;
+}
+
+.sign-in:hover {
+  color: #ff8442 !important;
+}
+
+.Sign-up {
+  background: #ff8442;
+  color: #000 !important;
+  padding: 6px 15px;
+  border-radius: 50px;
+  font-weight: 700 !important;
+  text-transform: none;
+  letter-spacing: 0.5rem;
+}
+
+.Sign-up:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.account-box i {
+  font-size: 1.2rem;
+  color: #ff8442;
+}
+
+.nav-user-zone > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-user-zone i.at-shopping-cart {
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+.sign-up-nav {
+  background: #ff8442;
+  color: #000 !important;
+  font-weight: 700;
+}
+
+
+
+.hero { 
+background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%) !important;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; 
+  padding-top: 80px; 
+  position: relative;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px; /* גובה אזור הטשטוש */
+    background: linear-gradient(to bottom, transparent, #0a0a0a);
+    pointer-events: none; /* כדי שלא יחסום לחיצות על הכפתור */
+}
+
+#heroHeader {
+  display: flex;
+  flex-wrap: wrap;
+  text-align: left;
+  padding-left: 100px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 58px;
+  letter-spacing: 1px;
+  position: relative;
+  margin-top: 30px;
+  z-index: 2;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+#section1P {
+    font-size: 44px;
+    color: rgb(199, 205, 214,0.6);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-top: 10px;
+    position: absolute;
+    bottom: 150px;
+    right: 200px;
+    text-shadow: #C7CDD6 20px;
+}
+
+#img3D {
+  width: 500px;
+  transition: transform 0.5s ease, filter 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1;
+  margin-top: -100px;
+}
+
+#img3D:hover {
+  filter: drop-shadow(0 30px 40px rgba(0,0,0,0.4));
+}
+
+
+.shop-now-btn {
+  font-size: 1.2rem;
+  padding: 1rem 2.5rem;
+  border: none;
+  outline: none;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ff8442, #ff5e62);
+  color: #0B0F14; /* Midnight Asphalt - טקסט כהה על הכתום */
+  font-weight: 700;
+  transition: transform 0.7s;
+  box-shadow: 0px 0px 60px rgba(255, 106, 26, 0.6); /* כתום בהיר לשתקפות */
+  -webkit-box-reflect: below 10px linear-gradient(to bottom, rgba(0,0,0,0.0), rgba(0,0,0,0.4));
+  display: block;
+  justify-content: center;
+  margin: 0 auto 0 auto;
+  margin-bottom: 60px;
+  align-items: center;
+}
+
+.shop-now-btn:active {
+  transform: scale(3);
+}
+
+.shop-now-btn:hover {
+  background: linear-gradient(135deg, #ff5e62, #ff8442);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(255, 94, 98, 0.4);
+  letter-spacing: 1px;
+  color: #161B22; 
+}
+
+.shop-now-link {
+    text-decoration: none; 
+    display:contents; 
+}
+
+/* ------------------------------------------------ */
+
+.features-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 120px 10%; 
+    background: #0a0a0a;
+}
+
+.features-header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 80px; 
+    padding-top: 50px;
+    flex-direction: column;
+}
+
+.section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem; 
+    color: #fff;
+    letter-spacing: 4px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.section-title span {
+    color: #ff8442; 
+}
+
+.section-subtitle {
+    color: rgba(255, 255, 255, 0.5); 
+    font-size: 1.1rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: 10px;
+}           
+
+.cards-wrapper {
+    display: flex; /* מחזיר את הכרטיסיות להיות אחת ליד השנייה */
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+}
+
+.feature-card {
+    flex: 1;
+    text-align: center;
+    padding: 50px 30px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.feature-card:hover {
+    border-color: #ff8442;
+    transform: translateY(-10px);
+    background: rgba(255, 132, 66, 0.03);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 0 15px rgba(255, 132, 66, 0.4));
+}
+
+.feature-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: #ff8442;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.feature-card p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-family: 'Inter', sans-serif; 
+}
+
+/* ------------------------------------------------ */
+
+/* --- Best Sellers Section --- */
+
+#productSection {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row; 
+  align-items: center;
+  background-color: #0a0a0a;
+  overflow: hidden; 
+  padding-left: 5%;
+}
+
+
+#productSection .header-area {
+    flex: 0 0 300px; 
+    text-align: left;
+    margin-right: 50px;
+}
+
+#product-shop-now-btn{
+  display: flex;
+  justify-content: left;
+  margin: 140px 0 0 -100px;
+
+}
+
+#allCards {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto; 
+  padding: 50px 100px 50px 20px;
+  flex: 1; 
+  scrollbar-width: none; 
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; 
+}
+
+#allCards::-webkit-scrollbar { display: none; }
+
+.product-card {
+  flex: 0 0 380px; 
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s ease;
+  scroll-snap-align: start;
+}
+
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  background: #fff; 
+  margin-bottom: 20px;
+}
+
+
+.modelName {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; 
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.price {
+  color: #ff8442;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+.add-to-cart-btn {
+  background: #111;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 15px;
+  font-family: 'Bebas Neue', sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.3s;
+  border-radius: 4px;
+}
+
+.add-to-cart-btn:hover {
+  background: #ff8442;
+  color: #000;
+  border-color: #ff8442;
+}
+
+
+/* ------------------------------------------------ */
+/* ------------------About-section------------------- */
+
+
+.about-section{
+  width: 100%;
+  min-height: 80vh;
+  display: flex;
+  padding: 100px 10%;
+  position: relative;
+  background-color: #0a0a0a;
+}
+
+.about-container{
+  display: flex;
+align-items: center;
+justify-content: center;
+gap: 80px;
+max-width: 1400px;
+margin: 0 auto;
+}
+
+.about-content{
+flex: 1;
+}
+
+
+
+.about-text{
+font-family: 'Inter', sans-serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+    border-left: 3px solid #ff8442; 
+    padding-left: 30px;
+    margin: 40px 0;
+}
+
+.about-subtext{
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.about-img-box{
+  flex: 1;
+  position: relative;
+}
+
+.about-img-box img{
+  width: 520px;
+  border-radius: 20px;
+  filter: grayscale(20%) contrast(1.1);
+}
+
+
+/* ------------------------------------------------ */
+/* ------------------footer------------------- */
+
+
+.main-footer {
+    background: #050505;
+    padding: 80px 10% 30px;
+    border-top: 1px solid rgba(255, 132, 66, 0.2);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.footer-brand img { width: 150px; margin-bottom: 20px; }
+.footer-brand p { color: rgba(255,255,255,0.5); font-family: 'Inter', sans-serif; }
+
+.footer-links h4, .footer-social h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    color: #ff8442;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.footer-links a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    transition: 0.3s;
+
+}
+
+.footer-links a:hover { color: #ff8442; padding-left: 5px; }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+}
+
+.social-icons{
+  display: flex;
+  gap: 25px;
+  margin-top: 15px;
+    text-decoration: none;
+
+}
+
+.social-link{
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+
+}
+
+.social-link i{
+  font-size: 30px;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+  text-decoration: none;
+
+}
+
+.social-link:hover i{
+  color: #ff8442;
+  transform: translate(-5px) scale(1.1);
+  filter: drop-shadow(0 0 10px rgba(255,132,66,0.5));
+}       

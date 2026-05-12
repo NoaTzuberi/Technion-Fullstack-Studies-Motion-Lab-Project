@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motion Lab</title>
+    <link rel="stylesheet" href="products.css">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+<nav> 
+    <div class="navMenu">
+        <div class="nav-links">
+        <a href="/Home/Home.html">Home</a>
+        <a href="/Products/products.html">Products</a>
+        </div>
+
+        <img src="/LOGO/motion_lab_no_bg.png" alt="LOGO">
+
+        <div class="nav-user-zone">
+            <a href="/About/About.html">About</a>
+                <div class="account-box">
+                    <i class="fa-solid fa-circle-user"></i>                    
+                    <div class="account-actions">
+                        <a href="/Signin-Signup/signin.html" class="auth-btn sign-in">Sign In </a>
+                        <a href="/Signin-Signup/signup.html" class="auth-btn Sign-up">Sign Up</a>
+                    </div>
+                </div>        
+                <a href="/Cart/cart.html" class="cart-link">
+                    Cart
+                <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+                 
+        </div>
+    </div>
+</nav>
+
+
+<div class="category-nav">
+
+  <button class="category-btn" onclick="loadProducts('Skateboards')">Skateboards</button>
+  <button class="category-btn" onclick="loadProducts('Surfskates')">Surfskates</button>
+  <button class="category-btn" onclick="loadProducts('Wheels')">Wheels</button>
+  <button class="category-btn" onclick="loadProducts('Equipment')">Equipment</button>
+
+</div>
+
+<div id="productsContainer"></div>
+
+
+
+<footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <img src="/LOGO/motion_lab_no_bg.png" alt="Logo">
+            <p>Pushing the boundaries of urban motion.</p>
+        </div>
+        <div class="footer-links">
+            <h4>Explore</h4>
+           <a href="/Products/products.html">Shop All</a>
+            <a href="/About/About.html">About</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-social">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="#" class="social-link">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+    
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 MOTION LAB. ALL RIGHTS RESERVED.</p>
+    </div>
+</footer>
+
+
+
+
+
+    <script src="products.js"></script>
+</body>
+
+</html>
+
+
+

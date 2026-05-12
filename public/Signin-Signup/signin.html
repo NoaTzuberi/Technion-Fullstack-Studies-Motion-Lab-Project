@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="signin.css">
+   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Signin</title>
+</head>
+<body>
+
+    <div class="video-background">
+    <video autoplay muted loop playsinline poster="fallback-image.jpg">
+        <source src="/videos/skate-street.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="video-overlay"></div>
+    </div>
+
+
+    <div id="signupCard">
+        <h1>Sign in</h1>
+        <div id="inputDiv">
+            <input type="text" placeholder="username" id="username">
+            <input type="text" placeholder="password" id="password"> 
+            <input type="button" value="send" onclick="sendSignin()">
+        </div>
+
+    </div>
+    <script>
+
+        //signIn , theToken
+        function sendSignin() {
+    const usernameVal = document.querySelector("#username").value;
+    const passwordVal = document.querySelector("#password").value;
+
+    fetch('/signin', {
+        method: 'POST',
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+            username: usernameVal,
+            password: passwordVal
+        }),
+    })
+    .then((res) => res.json())
+    .then((data) => {
+        console.log("Response from server:", data);
+
+        if (data.theMsg === 'Success') {
+            localStorage.setItem('myToken', data.token);
+            localStorage.setItem('username', data.username); 
+            
+            alert("Welcome back, " + data.username);
+            window.location.href = '/Home/Home.html'; 
+        } else {
+            alert("Error: " + data.theMsg);
+        }
+    })
+    .catch(err => console.error("Fetch error:", err));
+}
+
+    </script>
+</body>
+</html>
+
+

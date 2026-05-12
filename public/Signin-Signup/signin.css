@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+}
+
+/* הגדרות הוידאו והשכבה הכהה */
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* החשכה כדי שהטופס יבלוט */
+}
+
+/* כרטיס ה-Sign Up בעיצוב זכוכית */
+#signupCard {
+    width: 400px;
+    padding: 50px 40px;
+    background: rgba(255, 255, 255, 0.05); /* שקיפות עדינה */
+    backdrop-filter: blur(15px); /* אפקט הטשטוש */
+    -webkit-backdrop-filter: blur(15px);
+    
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2px; /* מראה ישר ואורבני, לא מעוגל מדי */
+    color: white;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    
+    animation: fadeIn 0.8s ease-out;
+}
+
+#signupCard h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+#inputDiv {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* עיצוב שדות הקלט */
+input[type="text"], 
+input[type="password"] {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0; 
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus, 
+input[type="password"]:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #ff4500; 
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* הכפתור המרכזי */
+input[type="button"] {
+    margin-top: 10px;
+    padding: 15px;
+    background: #fff;
+    color: #000;
+    border: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s all;
+    text-transform: uppercase;
+}
+
+input[type="button"]:hover {
+    background: #ff4500; /* כתום של אקשן */
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 69, 0, 0.3);
+}
+
+/* אנימציית כניסה */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
